@@ -15,9 +15,10 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;color-scheme:light;background:#fff;color:#000;font:500 clamp(16px,2.2vh,20px)/1.3 Archivo,Helvetica,Arial,sans-serif}
 main{min-height:100vh;min-height:100svh;padding:clamp(8px,3vh,32px) max(3vw,16px);display:flex;flex-direction:column;justify-content:space-between;gap:2vh}
-h1{margin:0;font-size:min(29.5vw,42vh);line-height:.8;font-weight:800;font-stretch:75%;letter-spacing:-.045em;margin-left:-.04em;padding-bottom:.04em}
+h1{margin:0;font-size:min(31cqw,42vh);line-height:.8;font-weight:800;font-stretch:75%;letter-spacing:-.045em;margin-left:-.04em;padding-bottom:.04em}
+header{container-type:inline-size}
 ul{list-style:none;margin:0;padding:0}
-li{position:relative;display:grid;grid-template-columns:44px 1fr 1.25fr auto;gap:0 16px;align-items:center;height:clamp(38px,6.7vh,64px);border-top:2px solid #000;white-space:nowrap}
+li{position:relative;display:grid;grid-template-columns:44px 1fr 1.25fr;gap:0 16px;padding-right:13em;align-items:center;height:clamp(38px,6.7vh,64px);border-top:2px solid #000;white-space:nowrap}
 @media(hover:hover){li:hover{background:#e4002b;color:#fff;border-color:#e4002b;box-shadow:-3vw 0 #e4002b,3vw 0 #e4002b}}
 b{font-weight:800}
 a{color:inherit;text-decoration:none}
@@ -25,10 +26,9 @@ a:focus-visible{outline:3px solid;outline-offset:2px}
 /* The whole row opens the project; the links on the right sit on top of it. */
 b a::after{content:"";position:absolute;inset:0}
 li svg,li img{display:block;width:100%;height:clamp(26px,4.4vh,36px);object-fit:contain;fill:currentColor}
-/* Two fixed columns, website then GitHub, so the icons line up in every row. */
-li div{display:grid;grid-template-columns:6.4em 5.6em;align-self:stretch}
-li div a{position:relative;z-index:1;grid-column:2;display:flex;align-items:center;justify-content:flex-end;gap:7px}
-li div .site:not(:only-child){grid-column:1}
+/* Pinned to the right edge, website then GitHub, so the icons line up in every row. */
+li div a{position:absolute;z-index:1;top:0;bottom:0;right:0;width:5.6em;display:flex;align-items:center;justify-content:flex-end;gap:7px}
+li div .site:not(:only-child){right:5.6em;width:6.4em}
 li div u{text-decoration:none}
 li div a:hover u{text-decoration:underline;text-underline-offset:4px}
 .site::after,.gh::after{content:"";flex:none;width:1.1em;height:1.1em;background:currentColor}
@@ -37,27 +37,30 @@ li div a:hover u{text-decoration:underline;text-underline-offset:4px}
 /* Phones, foldables and small tablets, in either direction: icons only on the right. */
 @media(max-width:960px){
 body{font-size:16px}
-h1{font-size:min(29.5vw,30vh);font-size:min(29.5vw,30svh)}
-li{grid-template-columns:36px 1fr 1.25fr 88px;gap:0 12px;height:clamp(31px,8.5vh,56px);height:clamp(31px,8.5svh,56px)}
+h1{font-size:min(31cqw,30vh);font-size:min(31cqw,30svh)}
+li{grid-template-columns:36px 1fr 1.25fr;gap:0 12px;padding-right:88px;height:clamp(31px,8.5vh,56px);height:clamp(31px,8.5svh,56px)}
 li svg,li img{height:clamp(24px,6vh,34px)}
-li div{grid-template-columns:44px 44px}
-li div a{justify-content:center}
+li div a,li div .site:not(:only-child){width:44px;justify-content:center}
+li div .site:not(:only-child){right:44px}
 li div u{position:absolute;opacity:0;pointer-events:none;font-size:1px}
 .site::after,.gh::after{width:1.35em;height:1.35em}
 }
-@media(max-width:640px){
-h1{font-size:min(29.5vw,max(48px,(100vh - 430px)*1.1));font-size:min(29.5vw,max(48px,(100svh - 430px)*1.1))}
-li{grid-template-columns:36px 1fr 88px;align-content:center;height:clamp(50px,9vh,62px);height:clamp(50px,9svh,62px)}
+@media(max-width:560px),(max-width:720px) and (min-height:500px){
+h1{font-size:min(31cqw,max(48px,(100vh - 430px)*1.1));font-size:min(31cqw,max(48px,(100svh - 430px)*1.1))}
+li{grid-template-columns:36px 1fr;align-content:center;height:clamp(50px,9vh,62px);height:clamp(50px,9svh,62px)}
 li svg,li img{grid-row:1/3;height:34px}
 li b{grid-column:2}
 li span{grid-area:2/2;font-size:min(15px,4vw)}
-li div{grid-area:1/3/3/4;height:100%}
 }
+/* iPhone Duo: Safari floats the camera, clock and buttons over the right side, and pushes links out from under them.
+   So the whole page stays in a box that ends before that strip. Widths: 466 and 678 closed, 669 and 951 open. */
+@media(pointer:coarse) and (min-width:460px) and (max-width:472px),(pointer:coarse) and (min-width:674px) and (max-width:682px){main{width:min(100%,100vw - 84px)}}
+@media(pointer:coarse) and (min-width:664px) and (max-width:673px),(pointer:coarse) and (min-width:945px) and (max-width:957px){main{width:min(100%,100vw - 72px)}}
 </style>
 </head>
 <body>
 <main>
-<h1>dchenex</h1>
+<header><h1>dchenex</h1></header>
 <ul>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><b><a href="https://github.com/dchenex">GitHub</a></b><span>My profile and all my code</span><div><a class="site" href="https://github.com/dchenex"><u>Profile</u></a></div></li>
 <li><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="pp" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF4F9A"/><stop offset="1" stop-color="#FFB03A"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#111"/><path fill="url(#pp)" fill-rule="evenodd" d="M196.3 420.5H130.4V91.5H262.1Q280.2 91.5 297 96.2Q313.8 100.9 328.3 109.5Q342.9 118.1 354.9 130.1Q367 142.2 375.6 156.9Q384.2 171.5 388.9 188.3Q393.6 205.1 393.6 223.2Q393.6 250.3 383.3 274.2Q373 298.2 355.1 316.1Q337.2 334 313.2 344.4Q289.2 354.7 262.1 354.7H196.3ZM327.7 223.2C327.7 265.6 308.7 304.7 264.2 326.0L244.4 306.7C255.9 300.8 261.7 295.5 261.9 289.0A65.9 65.9 0 1 1 327.7 223.2Z"/></svg><b><a href="https://pitch-please-k8z4.onrender.com/">Pitch, Please</a></b><span>Karaoke queue for parties</span><div><a class="site" href="https://pitch-please-k8z4.onrender.com/"><u>Website</u></a><a class="gh" href="https://github.com/dchenex/pitch-please"><u>GitHub</u></a></div></li>
